@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BetterHotkeysFixes</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx & Harmony -->
+    <Reference Include="BepInEx.Core"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\core\BepInEx.Core.dll</HintPath></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\core\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath></Reference>
+
+    <!-- Target Mod -->
+    <Reference Include="BetterHotkeys"><HintPath>C:\Users\Jeremy\Downloads\BetterHotkeys 0.9 99 0.9.2 2026-12-16T06-40Z AWKvpG2z9\BepInEx\plugins\BetterHotkeys.dll</HintPath></Reference>
+
+    <!-- Dawn of War IV IL2CPP Interop DLLs -->
+    <Reference Include="Assembly-CSharp"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="Il2CppSystem"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Il2CppSystem.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\UnityEngine.UIModule.dll</HintPath></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Unity.InputSystem.dll</HintPath></Reference>
+    <Reference Include="Dow4.Data.Entities.Standalone"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Data.Entities.Standalone.dll</HintPath></Reference>
+    <Reference Include="Dow4.Data.Standalone"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Data.Standalone.dll</HintPath></Reference>
+    <Reference Include="Dow4.Data.Systems.Standalone"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Data.Systems.Standalone.dll</HintPath></Reference>
+    <Reference Include="Dow4.Entities"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Entities.dll</HintPath></Reference>
+    <Reference Include="Dow4.ListWrapper"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.ListWrapper.dll</HintPath></Reference>
+    <Reference Include="Dow4.Battle.Interface"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Battle.Interface.dll</HintPath></Reference>
+    <Reference Include="Dow4.Selection.Standalone"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\Dow4.Selection.Standalone.dll</HintPath></Reference>
+    <Reference Include="KingArt.BattleLib.Public"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\KingArt.BattleLib.Public.dll</HintPath></Reference>
+    <Reference Include="KingArt.GameLib.Public"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\KingArt.GameLib.Public.dll</HintPath></Reference>
+    <Reference Include="KingArt.scriptableobjects.Public"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\KingArt.scriptableobjects.Public.dll</HintPath></Reference>
+    <Reference Include="KingArt.Ui.Public"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\KingArt.Ui.Public.dll</HintPath></Reference>
+    <Reference Include="KingArt.Utils.Public"><HintPath>C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\interop\KingArt.Utils.Public.dll</HintPath></Reference>
+  </ItemGroup>
+
+  <!-- Automatically copies the freshly built DLL after every build -->
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\plugins" Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\DawnOfWar4\DawnOfWar4\BepInEx\plugins')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="C:\Users\Jeremy\Downloads\BetterHotkeys 0.9 99 0.9.2 2026-12-16T06-40Z AWKvpG2z9\BepInEx\plugins" Condition="Exists('C:\Users\Jeremy\Downloads\BetterHotkeys 0.9 99 0.9.2 2026-12-16T06-40Z AWKvpG2z9\BepInEx\plugins')" />
+  </Target>
+</Project>
