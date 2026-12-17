@@ -1,4 +1,4 @@
-# BetterHotkeysFixes
+# BetterHotkeysFixes [Better Hotkey](https://www.nexusmods.com/warhammer40000dawnofwariv/mods/99?tab=description)
 
 Standalone Harmony patch plugin (`BetterHotkeysFixes.dll`) targeting *Better Hotkeys* v0.9.2 for *Warhammer 40,000: Dawn of War IV* (Unity IL2CPP / BepInEx).
 
